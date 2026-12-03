@@ -1,0 +1,37 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"wdl-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"wdl-main","layout":{"type":"default"}} -->
+<main class="wp-block-group wdl-main"><!-- wp:group {"className":"wdl-wrap wdl-sec wdl-archive-head","layout":{"type":"default"}} -->
+<div class="wp-block-group wdl-wrap wdl-sec wdl-archive-head"><!-- wp:paragraph {"className":"wdl-eyebrow is-news"} -->
+<p class="wdl-eyebrow is-news">Tin tức &amp; Review</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Tất cả bài viết</h1>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"wdl-wrap wdl-sec wdl-sec--tight","layout":{"type":"default"}} -->
+<div class="wp-block-group wdl-wrap wdl-sec wdl-sec--tight"><!-- wp:query {"queryId":23,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"wdl-loop"} -->
+<div class="wp-block-query wdl-loop"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:pattern {"slug":"wriai-deals/post-card"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Trước"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"Sau"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Chưa có bài viết nào.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"wdl-site-footer"} /-->

@@ -1,0 +1,43 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"wdl-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"wdl-main wdl-main--editorial","layout":{"type":"default"}} -->
+<main class="wp-block-group wdl-main wdl-main--editorial"><!-- wp:wriai-deals/slot {"name":"top-story"} /-->
+
+<!-- wp:wriai-deals/slot {"name":"deal-table"} /-->
+
+<!-- wp:wriai-deals/slot {"name":"vouchers"} /-->
+
+<!-- wp:group {"className":"wdl-wrap wdl-sec wdl-cols","layout":{"type":"default"}} -->
+<div class="wp-block-group wdl-wrap wdl-sec wdl-cols"><!-- wp:group {"className":"wdl-col-main","layout":{"type":"default"}} -->
+<div class="wp-block-group wdl-col-main"><!-- wp:group {"className":"wdl-sec-h","layout":{"type":"default"}} -->
+<div class="wp-block-group wdl-sec-h"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"wdl-eyebrow is-news"} -->
+<p class="wdl-eyebrow is-news">Mới đăng</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Review và mẹo mua sắm</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":22,"query":{"perPage":6,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"exclude","inherit":false},"className":"wdl-loop wdl-loop--rows"} -->
+<div class="wp-block-query wdl-loop wdl-loop--rows"><!-- wp:post-template {"layout":{"type":"default"}} -->
+<!-- wp:pattern {"slug":"wriai-deals/post-card"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Trước"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"Sau"} /-->
+<!-- /wp:query-pagination --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"sidebar","tagName":"aside","className":"wdl-aside"} /--></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"wdl-site-footer"} /-->

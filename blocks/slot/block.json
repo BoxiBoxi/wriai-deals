@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wriai-deals/slot",
+	"title": "Khối dữ liệu theme",
+	"category": "widgets",
+	"icon": "layout",
+	"description": "Khối do theme Wriai Deals tự điền nội dung (flash sale, voucher, bài đọc nhiều...). Chọn loại ở cột phải.",
+	"keywords": [ "deal", "flash sale", "voucher", "slot", "tự động" ],
+	"textdomain": "wriai-deals",
+	"attributes": {
+		"name": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"className": true,
+		"customClassName": true,
+		"html": false
+	},
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./editor.js"
+}
