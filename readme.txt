@@ -3,7 +3,7 @@ Contributors: wriai
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,7 @@ Deal và voucher không phải loại nội dung riêng: chúng là pattern đ�
 * "Voucher" (slug voucher): sửa mã trong khối chữ có `<code>`; nút "Sao chép" tự chép mã trong thẻ đó.
 * "Banner cột phải" (slug banner-cot-phai): ảnh, nút, link tài trợ tuỳ ý.
 
-Chưa có pattern đồng bộ thì theme tự hiện flash sale / deal của ngày dựng từ các hộp sản phẩm trong bài; voucher và banner thì ẩn.
+Khi cài theme, lần đầu vào trang quản trị theme tự tạo sẵn "Voucher" và "Banner cột phải" với nội dung mẫu, chỉ cần sửa lại. Xoá pattern nào thì khối đó ẩn, theme không tạo lại. Chưa có "Deal của ngày" / "Flash sale" thì theme tự dựng từ các hộp sản phẩm trong bài.
 
 == Hộp sản phẩm trong bài ==
 
@@ -89,6 +89,11 @@ screenshot.png dùng ảnh từ Pexels, Pixabay, Unsplash (giấy phép miễn p
 Lucide, ISC License – https://lucide.dev/license
 
 == Changelog ==
+
+= 0.1.2 =
+* Sửa thẻ Voucher: đường gạch đứt chạy hết chiều ngang, bỏ khoảng trống thừa quanh nút Sao chép.
+* Sửa link ở dòng bản quyền chân trang bấm không được (trùng class với nút Sao chép).
+* Tự tạo sẵn pattern đồng bộ Voucher và Banner cột phải (nội dung mẫu) khi cài theme, không cần nạp demo.
 
 = 0.1.1 =
 * Khối dữ liệu theme (wriai-deals/slot) thay cho Nhóm rỗng: xem trước thật trong Site Editor.

@@ -67,7 +67,7 @@
 
 	document.addEventListener( 'click', function ( e ) {
 		/* Sao chép mã voucher. */
-		var c = e.target.closest( '.wdl-copy' );
+		var c = e.target.closest( '.wdl-cp .wdl-copy' );
 		if ( c ) {
 			e.preventDefault();
 			var card = c.closest( '.wdl-cp' );

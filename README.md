@@ -71,4 +71,4 @@ Requires WordPress 6.6+ and PHP 7.4+. The theme UI is in Vietnamese.
 
 GPL v2 or later. Fonts: SIL Open Font License 1.1 (see `assets/fonts/*/OFL.txt`). Third-party credits are listed in `readme.txt`.
 
-Made by [Wriai](https://wriai.com) · Phiên bản / Version 0.1.1
+Made by [Wriai](https://wriai.com) · Phiên bản / Version 0.1.2

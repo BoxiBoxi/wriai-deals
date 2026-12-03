@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WRIAI_DEALS_VERSION', '0.1.1' );
+define( 'WRIAI_DEALS_VERSION', '0.1.2' );
 
 require_once get_template_directory() . '/inc/icons.php';
 
@@ -377,7 +377,7 @@ function wriai_deals_slot_labels() {
 		'drawer'       => array( 'Ngăn kéo menu điện thoại', 'menu chuyên mục toàn màn hình trên điện thoại' ),
 		'deal-of-day'  => array( 'Deal của ngày', 'thẻ deal lớn có đồng hồ đếm ngược' ),
 		'flash-sale'   => array( 'Flash sale', 'lưới sản phẩm giảm giá có đồng hồ đếm ngược' ),
-		'vouchers'     => array( 'Voucher', 'các thẻ mã giảm giá có nút Sao chép (cần pattern "Voucher")' ),
+		'vouchers'     => array( 'Voucher', 'các thẻ mã giảm giá có nút Sao chép, sửa trong Mẫu khối → "Voucher"' ),
 		'news-tabs'    => array( 'Tab chuyên mục', 'các liên kết chuyên mục phía trên danh sách bài' ),
 		'hot'          => array( 'Đọc nhiều nhất', 'danh sách 5 bài nhiều bình luận nhất' ),
 		'side-related' => array( 'Bài liên quan (cột phải)', 'bài cùng chuyên mục với bài đang xem' ),
@@ -529,6 +529,35 @@ function wriai_deals_synced( $slug ) {
 	$blocks = get_posts( array( 'post_type' => 'wp_block', 'name' => $slug, 'post_status' => 'publish', 'numberposts' => 1 ) );
 	return $blocks ? do_blocks( $blocks[0]->post_content ) : '';
 }
+
+/**
+ * Tạo sẵn pattern đồng bộ "Voucher" và "Banner cột phải" (nội dung mẫu, sửa trong Mẫu khối) để hai khối này hiện ngay
+ * sau khi cài theme, không cần nạp demo. Chạy một lần: xoá pattern sau đó thì khối ẩn và theme không tạo lại.
+ */
+function wriai_deals_seed_synced() {
+	if ( get_option( 'wriai_deals_seeded' ) || ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+	update_option( 'wriai_deals_seeded', WRIAI_DEALS_VERSION, false );
+	$registry = WP_Block_Patterns_Registry::get_instance();
+	foreach ( array( 'voucher' => __( 'Voucher', 'wriai-deals' ), 'banner-cot-phai' => __( 'Banner cột phải', 'wriai-deals' ) ) as $slug => $title ) {
+		$exists = get_posts( array( 'post_type' => 'wp_block', 'name' => $slug, 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
+		$pat    = $registry->get_registered( 'wriai-deals/' . $slug );
+		if ( $exists || ! $pat || empty( $pat['content'] ) ) {
+			continue;
+		}
+		wp_insert_post(
+			array(
+				'post_type'    => 'wp_block',
+				'post_status'  => 'publish',
+				'post_title'   => $title,
+				'post_name'    => $slug,
+				'post_content' => $pat['content'],
+			)
+		);
+	}
+}
+add_action( 'admin_init', 'wriai_deals_seed_synced' );
 
 /**
  * Chuyên mục dạng lá (không có con) + con của chuyên mục cha, theo thứ tự ưu tiên; dùng cho thanh chuyên mục.

@@ -226,7 +226,7 @@ a { text-underline-offset: 2px; }
 .wdl-coupons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .wdl-cp { background: #fff; border: 1px solid var(--wdl-line); border-radius: var(--wdl-radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; position: relative; min-width: 0; }
 .wdl-cp > * { margin: 0; }
-.wdl-cp::before, .wdl-cp::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--wdl-soft); border: 1px solid var(--wdl-line); top: 58px; }
+.wdl-cp::before, .wdl-cp::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--wdl-soft); border: 1px solid var(--wdl-line); bottom: 58px; } /* khớp đường gạch đứt: đệm 18 + hàng mã 34 + khoảng 10 + lề 4 */
 .wdl-cp::before { left: -9px; clip-path: inset(0 0 0 50%); }
 .wdl-cp::after { right: -9px; clip-path: inset(0 50% 0 0); }
 .wdl-cp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -235,7 +235,7 @@ a { text-underline-offset: 2px; }
 .wdl-cp-exp::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--ic-clock) center/contain no-repeat; mask: var(--ic-clock) center/contain no-repeat; }
 .wdl-cp-val { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .wdl-cp-desc { font-size: 13px; color: var(--wdl-ink2); margin-top: -6px !important; }
-.wdl-cp .wdl-cp-sep { border: 0; border-top: 1px dashed var(--wdl-line2); margin: 4px 0; height: 0; background: none; opacity: 1; width: 100%; max-width: none; }
+.wdl-cp hr.wp-block-separator.wdl-cp-sep { border: 0; border-top: 1px dashed var(--wdl-line2); margin: 4px 0; height: 0; background: none; opacity: 1; width: 100%; max-width: none; }
 .wdl-cp-code { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .wdl-cp-code > * { margin: 0; }
 .wdl-cp code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 600; font-size: 13px; letter-spacing: .04em; background: none; padding: 0; color: var(--wdl-ink); }
@@ -372,10 +372,10 @@ a { text-underline-offset: 2px; }
 .wdl-footer a { text-decoration: none; color: var(--wdl-ink2); }
 .wdl-footer a:hover { color: var(--wdl-red); }
 .wdl-ft-note p { font-size: 12.5px; color: var(--wdl-muted); line-height: 1.55; margin: 0; }
-.wdl-copy { margin-top: 32px; padding-block: 20px 24px; font-size: 12.5px; color: var(--wdl-muted); position: relative; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.wdl-copy::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; border-top: 1px solid var(--wdl-line); }
-.wdl-copy p { margin: 0; font-size: 12.5px; }
-.wdl-copy a { color: inherit; }
+.wp-block-group.wdl-copy { margin-top: 32px; padding-block: 20px 24px; font-size: 12.5px; color: var(--wdl-muted); position: relative; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.wp-block-group.wdl-copy::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; border-top: 1px solid var(--wdl-line); }
+.wp-block-group.wdl-copy p { margin: 0; font-size: 12.5px; }
+.wp-block-group.wdl-copy a { color: inherit; }
 
 /* Thanh dưới điện thoại + thông báo nhỏ */
 .wdl-bnav { display: none; }
@@ -616,7 +616,7 @@ a { text-underline-offset: 2px; }
 	.wdl-banner { padding-block: 36px; }
 	.wdl-product { padding: 16px; }
 	.wdl-product .wp-block-columns { gap: 14px; }
-	.wdl-copy::before { left: 16px; right: 16px; }
+	.wp-block-group.wdl-copy::before { left: 16px; right: 16px; }
 	.wdl-scroll .wdl-grid > .wdl-p { flex-basis: 190px; }
 	.wdl-wide-head { padding-top: 24px; }
 	body { padding-bottom: 66px; }
